@@ -5,10 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          unzip -q -o *.zip || [ $? -eq 1 ]
-          DIR=$(dirname "$(find . -name 'settings.gradle*' | head -n1)")
-          if [ "$DIR" != "." ]; then cp -a "$DIR"/. .; fi
+      - run: unzip -q -o *.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -16,9 +13,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
-      - run: gradle assembleDebug
-        working-directory: tiktok-sound-saver
+      - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: SoundSaver-apk
-          path: tiktok-sound-saver/app/build/outputs/apk/debug/*.apk
+          name: Savound-debug
+          path: app/build/outputs/apk/debug/*.apk
