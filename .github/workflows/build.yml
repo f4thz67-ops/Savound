@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q *.zip
+      - run: |
+          unzip -q -o *.zip || [ $? -eq 1 ]
+          DIR=$(dirname "$(find . -name 'settings.gradle*' | head -n1)")
+          if [ "$DIR" != "." ]; then cp -a "$DIR"/. .; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
